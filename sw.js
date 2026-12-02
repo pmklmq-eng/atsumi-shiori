@@ -1,4 +1,4 @@
-const CACHE = 'shiori-atsumi-2026-ippan-v36';
+const CACHE = 'shiori-atsumi-2026-ippan-v38';
 const FILES = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
