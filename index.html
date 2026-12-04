@@ -246,7 +246,7 @@ nav.bottom{max-width:650px}
 <main class="wrap">
   <!-- 行程 -->
   <section class="view active" id="view-plan">
-    <div class="highlights"><a class="feature" href="https://www.bankokuya.jp/spa/" target="_blank" rel="noopener"><img src="https://www.bankokuya.jp/files/images/home/img_hots-pc.jpg" alt="萬国屋の露天風呂" loading="lazy"><div><small>01 / ONSEN</small><strong>名湯に、ほどける。</strong></div></a><a class="feature" href="https://www.bankokuya.jp/" target="_blank" rel="noopener"><img src="https://www.bankokuya.jp/files/images/home/img_cui-pc.jpg" alt="萬国屋の料理イメージ" loading="lazy"><div><small>02 / CUISINE</small><strong>庄内の味を楽しむ。</strong></div></a></div><p class="photo-credit">写真：萬国屋公式サイト（料理はイメージ）</p><p id="day2-image-credit" class="photo-credit" hidden>写真：<a href="https://commons.wikimedia.org/wiki/File:Gassan_Asahi_Hakubutsu-mura_wine_house.jpg">掬茶 / Wikimedia Commons</a>（2025年7月撮影・表示時トリミング）・<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><p class="day-kicker">YOUR ITINERARY</p><h2 id="dayhead"></h2>
+    <div class="highlights"><a class="feature" href="https://www.bankokuya.jp/spa/" target="_blank" rel="noopener"><img src="https://www.bankokuya.jp/files/images/home/img_hots-pc.jpg" alt="萬国屋の露天風呂" loading="lazy"><div><small>01 / ONSEN</small><strong>名湯に、ほどける。</strong></div></a><a class="feature" href="https://www.bankokuya.jp/" target="_blank" rel="noopener"><img src="https://www.bankokuya.jp/files/images/home/img_cui-pc.jpg" alt="萬国屋の料理イメージ" loading="lazy"><div><small>02 / CUISINE</small><strong>庄内の味を楽しむ。</strong></div></a></div><p class="photo-credit">写真：萬国屋公式サイト（料理はイメージ）</p><p id="day2-image-credit" class="photo-credit" hidden>写真：<a href="https://www.bankokuya.jp/facility/">萬国屋公式サイト・館内ロビー</a></p><p class="day-kicker">YOUR ITINERARY</p><h2 id="dayhead"></h2>
     <div class="weather" id="weather"></div>
     <a class="routebtn" id="routebtn" target="_blank" rel="noopener"></a>
     <ol class="timeline" id="timeline"></ol>
@@ -486,14 +486,14 @@ function gourmetHtml(it) {
       ['https://www.bankokuya.jp/files/images/home/img_hots-pc.jpg','https://www.bankokuya.jp/spa/','萬国屋の露天風呂','01 / ONSEN','名湯に、ほどける。'],
       ['https://www.bankokuya.jp/files/images/home/img_cui-pc.jpg','https://www.bankokuya.jp/','萬国屋の料理','02 / CUISINE','庄内の味を楽しむ。']
     ]:[
-      ['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gassan_Asahi_Hakubutsu-mura_wine_house.jpg/960px-Gassan_Asahi_Hakubutsu-mura_wine_house.jpg','https://commons.wikimedia.org/wiki/File:Gassan_Asahi_Hakubutsu-mura_wine_house.jpg','道の駅月山あさひ博物村の外観（夏の写真）','01 / GASSAN','月山を越えて、帰路へ。']
+      ['https://www.bankokuya.jp/files/images/home/img_fac-pc.jpg','https://www.bankokuya.jp/facility/','萬国屋の庭を望むロビー','01 / LOUNGE','旅の朝、寛ぎのひととき。']
     ];
     document.querySelector('.highlights').style.display=i===0?'':'none';
     document.querySelector('.highlights + .photo-credit').style.display=i===0?'':'none';
     document.querySelector('.highlights').innerHTML=pics.map(function(p){return '<a class="feature" href="'+p[1]+'" target="_blank" rel="noopener"><img src="'+p[0]+'" alt="'+p[2]+'" loading="lazy" onerror="this.style.display=\'none\'"><div><small>'+p[3]+'</small><strong>'+p[4]+'</strong></div></a>';}).join('');
-    document.querySelector('.highlights + .photo-credit').textContent=i===0?'写真：萬国屋公式サイト（料理はイメージ）':'写真出典：チェリーランドさがえ・月山銘水館（料理はイメージ）';
+    document.querySelector('.highlights + .photo-credit').textContent=i===0?'写真：萬国屋公式サイト（料理はイメージ）':'写真：萬国屋公式サイト・館内ロビー';
     var hero=document.querySelector('.hero-photo'), p=pics[0];
-    hero.href=p[1];hero.querySelector('img').src=p[0];hero.querySelector('img').alt=p[2];hero.querySelector('span').textContent=i===0?'萬国屋公式サイトより ↗':'道の駅月山（夏）・掬茶 / CC BY-SA 4.0 ↗';
+    hero.href=p[1];hero.querySelector('img').src=p[0];hero.querySelector('img').alt=p[2];hero.querySelector('span').textContent=i===0?'萬国屋公式サイトより ↗':'萬国屋公式サイト・館内ロビー ↗';
     var credit=document.getElementById('day2-image-credit'); if(credit) credit.hidden=i===0;
   }
   function renderDay(i) {
