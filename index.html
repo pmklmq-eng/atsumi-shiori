@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8f2d16">
+<meta name="theme-color" content="#20394a">
 <title>あつみ温泉 旅のしおり</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
@@ -161,14 +161,42 @@
     font-weight: 700; cursor: pointer; border-radius: 16px; font-family: inherit;
   }
   nav.bottom button[aria-selected="true"] { color: #fff; background: linear-gradient(135deg, var(--theme) 0%, var(--theme-2) 100%); }
+
+  /* Winter editorial edition */
+  :root { --theme:#20394a; --theme-2:#345769; --theme-soft:#e8eef0; --bg:#f7f5f0; --card:#fff; --text:#202c34; --sub:#53626a; --line:#dcdedb; --spare-bg:#f0f1ed; --radius:12px; --shadow:0 5px 24px rgba(32,57,74,.065); }
+  body { letter-spacing:.025em; }
+  .wrap { max-width:760px; padding-inline:20px; }
+  .cover { min-height:330px; display:flex; align-items:flex-end; padding:48px 0 28px; border-radius:0; background:linear-gradient(0deg,rgba(16,32,43,.97),rgba(16,32,43,.62) 60%,rgba(16,32,43,.2)),#20394a; }
+  .cover::after { content:none; }
+  .cover .wrap { width:100%; }
+  .cover .eyebrow { color:#e5cc9e; font-size:12px; letter-spacing:.28em; }
+  .cover h1 { font-family:"Yu Mincho","Hiragino Mincho ProN",serif; font-size:clamp(32px,7vw,50px); font-weight:600; line-height:1.35; margin:15px 0 22px; }
+  .cover .chip { border-radius:5px; font-size:13px; background:#ffffff12; }
+  .edition { color:#e5cc9e; letter-spacing:.16em; font-size:12px; margin:0 0 12px; }
+  h2 { font-size:23px; letter-spacing:.06em; margin-bottom:16px; }
+  h2::before { width:3px; height:24px; border-radius:0; background:#a3834c; }
+  section.view { padding-top:28px; }
+  .timeline .item { border:1px solid #e3e5e1; padding:17px; }
+  .timeline .time { background:none; padding:0; border-radius:0; letter-spacing:.07em; }
+  .timeline li:not(.move)::after { border:2px solid #a3834c; width:12px; height:12px; left:4px; }
+  .timeline .map { border-radius:6px; }
+  .routebtn { background:#20394a; box-shadow:none; }
+  .note { border-left:3px solid #a3834c; border-radius:4px 10px 10px 4px; }
+  nav.bottom { border-radius:14px; border-color:#dcdedb; max-width:720px; }
+  nav.bottom button { font-size:15px; border-radius:8px; }
+  nav.bottom button[aria-selected="true"] { background:#20394a; }
+  .photo-guide { display:block; margin:0 0 22px; padding:18px; border:1px solid #dedbd2; background:#fff; border-radius:12px; text-decoration:none; color:var(--text); }
+  .photo-guide small { display:block; color:var(--sub); }
+  .photo-guide strong { display:block; font-family:"Yu Mincho",serif; font-size:21px; }
+  @media(min-width:760px){ .cover {min-height:380px;} }
 </style>
 </head>
 <body>
 
 <header class="cover">
   <div class="wrap">
-    <p class="eyebrow">旅のしおり</p>
-    <h1>あつみ温泉 萬国屋<br>冬の家族旅行</h1>
+    <p class="eyebrow">YAMAGATA / WINTER ESCAPE</p><p class="edition">06 — 07 DECEMBER 2026</p>
+    <h1>あつみ温泉へ。<br>冬の湯旅、萬国屋。</h1>
     <div class="chips">
       <span class="chip"><b>日程</b>12/6（日）〜7（月）1泊2日</span>
       <span class="chip"><b>行き先</b>山形県鶴岡市 あつみ温泉</span>
@@ -200,7 +228,7 @@
 
   <!-- 宿 -->
   <section class="view" id="view-stay">
-    <h2>萬国屋の館内</h2>
+    <a class="photo-guide" href="https://www.bankokuya.jp/" target="_blank" rel="noopener"><small>STAY / PHOTO GUIDE</small><strong>萬国屋の写真を楽しむ ↗</strong><small>公式サイトで客室・料理・館内を見る</small></a><a class="photo-guide" href="https://www.bankokuya.jp/spa/" target="_blank" rel="noopener"><small>ONSEN</small><strong>温泉をめぐる ↗</strong><small>公式サイトの大浴場・露天風呂の写真へ</small></a><h2>萬国屋の館内</h2>
     <p class="note">予約サイトの情報。最新は館内案内で。</p>
     <ol class="timeline lunchlist plain" id="hotellist"></ol>
     <h2 style="margin-top:24px">温泉街</h2>
