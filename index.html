@@ -478,7 +478,21 @@ function gourmetHtml(it) {
   var tlEl = document.getElementById('timeline');
   var infoEl = document.getElementById('dayinfo');
 
+  function renderDayPhotos(i) {
+    var pics=i===0?[
+      ['https://www.bankokuya.jp/files/images/home/img_hots-pc.jpg','https://www.bankokuya.jp/spa/','萬国屋の露天風呂','01 / ONSEN','名湯に、ほどける。'],
+      ['https://www.bankokuya.jp/files/images/home/img_cui-pc.jpg','https://www.bankokuya.jp/','萬国屋の料理','02 / CUISINE','庄内の味を楽しむ。']
+    ]:[
+      ['https://www.cherryland.co.jp/img/meal_image01.jpg','https://www.cherryland.co.jp/meal_r.html','川桜の料理イメージ','01 / LUNCH','寒河江で、山形の味を。'],
+      ['https://www.gassan.co.jp/wp/wp-content/themes/nishikwa/img/facility01_restaurant_menu01.jpg','https://www.gassan.co.jp/facility/01_nishikawa/','月山銘水館の料理イメージ','02 / GASSAN','月山を越えて、帰路へ。']
+    ];
+    document.querySelector('.highlights').innerHTML=pics.map(function(p){return '<a class="feature" href="'+p[1]+'" target="_blank" rel="noopener"><img src="'+p[0]+'" alt="'+p[2]+'" loading="lazy" onerror="this.style.display=\'none\'"><div><small>'+p[3]+'</small><strong>'+p[4]+'</strong></div></a>';}).join('');
+    document.querySelector('.highlights + .photo-credit').textContent=i===0?'写真：萬国屋公式サイト（料理はイメージ）':'写真出典：チェリーランドさがえ・月山銘水館（料理はイメージ）';
+    var hero=document.querySelector('.hero-photo'), p=pics[0];
+    hero.href=p[1];hero.querySelector('img').src=p[0];hero.querySelector('img').alt=p[2];hero.querySelector('span').textContent=i===0?'萬国屋公式サイトより ↗':'チェリーランドさがえ・料理イメージ ↗';
+  }
   function renderDay(i) {
+    renderDayPhotos(i);
     var d = DAYS[i];
     curDay = i;
     headEl.textContent = (i + 1) + '日目　' + d.sub;
