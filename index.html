@@ -403,9 +403,9 @@ function gourmetHtml(it) {
   if(it.q==='道の駅にしかわ 月山銘水館') photo=['https://www.gassan.co.jp/wp/wp-content/themes/nishikwa/img/facility01_restaurant_menu01.jpg','https://www.gassan.co.jp/facility/01_nishikawa/','牛肉の地ビール煮','西川町総合開発'];
   if(!photo) {
     var more=it.q==='そば処 大梵字 月山あさひ博物村'?'https://yamagatakanko.com/attractions/detail_12707.html':null;
-    return more?html.replace('</div></li>','<a class="map" href="'+more+'" target="_blank" rel="noopener">公式観光情報・写真 ↗</a></div></li>'):html;
+    return html.replace('</div></li>','<a class="map" href="'+(more||('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(it.q||it.place)))+'" target="_blank" rel="noopener">'+(more?'公式観光情報・写真':'料理・店内の写真を探す')+' ↗</a></div></li>');
   }
-  var media='<a class="food-photo" href="'+photo[1]+'" target="_blank" rel="noopener"><img src="'+photo[0]+'" alt="'+photo[2]+'" loading="lazy" onerror="this.remove()"><span>'+photo[2]+'（参考写真） / '+photo[3]+' ↗</span></a>';
+  var media='<a class="food-photo" href="'+photo[1]+'" target="_blank" rel="noopener"><img src="'+photo[0]+'" alt="'+photo[2]+'" loading="lazy" onerror="this.nextElementSibling.textContent=this.alt+\'の写真を出典サイトで見る ↗\';this.remove()"><span>'+photo[2]+'（参考写真） / '+photo[3]+' ↗</span></a>';
   return html.replace('<div class="item">','<div class="item">'+media);
 }
   document.getElementById('lunchlist').innerHTML = LUNCH.map(gourmetHtml).join('');
